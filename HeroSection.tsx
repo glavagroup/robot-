@@ -1,11 +1,18 @@
 import React from 'react';
 
-// Add this declaration for the custom <model-viewer> element to work with TypeScript/JSX
-// FIX: Explicitly extend React.JSX.IntrinsicElements to prevent overwriting base HTML element types. This resolves errors where standard JSX elements like `div` were not recognized.
+// Correct the type definition for the custom <model-viewer> element to work with TypeScript/JSX
 declare global {
   namespace JSX {
-    interface IntrinsicElements extends React.JSX.IntrinsicElements {
-      'model-viewer': any;
+    interface IntrinsicElements {
+      // FIX: Using React.DetailedHTMLProps to correctly type the 'model-viewer' custom element for JSX.
+      'model-viewer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement> & {
+        src: string;
+        alt: string;
+        'animation-name'?: string;
+        'auto-rotate'?: boolean;
+        autoplay?: boolean;
+        'shadow-intensity'?: string;
+      }, HTMLElement>;
     }
   }
 }
